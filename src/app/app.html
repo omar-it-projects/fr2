@@ -1,0 +1,21 @@
+<div style="padding:20px; max-width:900px; margin:0 auto; height:100vh; display:flex; flex-direction:column; background:linear-gradient(135deg,#667eea,#764ba2); font-family:Roboto,sans-serif">
+  <h1 style="color:white; text-align:center; margin:0 0 20px 0">Nexus – Ton Agent IA Intelligent</h1>
+
+  <div style="flex:1; background:white; border-radius:15px; padding:20px; overflow-y:auto; margin-bottom:15px; box-shadow:0 10px 30px rgba(0,0,0,0.2)">
+    <div *ngFor="let msg of messages">
+      <div style="margin:12px 0; text-align:{{msg.role==='user'?'right':'left'}}">
+        <div style="display:inline-block; padding:14px 20px; border-radius:25px; max-width:80%; background:{{msg.role==='user'?'#667eea':'#f1f1f1'}}; color:{{msg.role==='user'?'white':'#333'}}" [innerHTML]="msg.content"></div>
+      </div>
+    </div>
+    <div *ngIf="loading">
+      <div style="text-align:left">
+        <div style="display:inline-block; padding:14px 20px; border-radius:25px; background:#f1f1f1; color:#666">Nexus réfléchit... ⏳</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px">
+    <input #questionInput (keyup.enter)="send(questionInput.value); questionInput.value=''" placeholder="Pose ta question sur tes documents..." style="flex:1; padding:16px; border-radius:50px; border:none; box-shadow:0 5px 15px rgba(0,0,0,0.1); font-size:16px" />
+    <button (click)="send(questionInput.value); questionInput.value=''" style="padding:0 40px; border-radius:50px; background:#667eea; color:white; border:none; font-weight:bold; cursor:pointer">Envoyer</button>
+  </div>
+</div>
